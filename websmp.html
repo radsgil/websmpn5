@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SMPN 5 Kota Tangerang — One Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0f4c81;
+    --blue-2:#1e6fb6;
+    --yellow:#f6b93b;
+    --muted:#64748b;
+    --card:#ffffff;
+    --bg:#f7f9fc;
+    --glass: rgba(255,255,255,0.7);
+    --radius:14px;
+    --nav-h:72px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#06202a}
+  a{color:inherit}
+  /* NAV */
+  .nav{
+    position:fixed;left:0;right:0;top:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:10px 36px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));backdrop-filter: blur(6px);
+    box-shadow:0 6px 18px rgba(2,6,23,0.08);z-index:120;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:48px;height:48px;border-radius:10px;overflow:hidden;flex:0 0 48px;border:2px solid rgba(0,0,0,0.06);display:grid;place-items:center;background:#fff}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .school{font-weight:700;font-size:16px;color:var(--blue);line-height:1}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu a{font-weight:600;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;transition:all .18s}
+  .menu a.active, .menu a:hover{color:var(--blue-2);transform:translateY(-3px)}
+  .cta{padding:8px 14px;border-radius:10px;background:linear-gradient(90deg,var(--yellow),#f49e2d);color:#07202a;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(246,185,59,0.16)}
+  @media (max-width:920px){.menu{display:none}.nav{padding:10px 16px}}
+  /* HERO */
+  header.hero{min-height:94vh;padding:120px 8vw 60px;display:flex;gap:36px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#f7fbff 0%, #eef6ff 60%)}
+  .hero::before{content:"";position:absolute;right:-6%;top:-6%;width:480px;height:480px;background:radial-gradient(circle at 30% 30%, #dff2ff 0%, transparent 50%);opacity:0.9}
+  .left{flex:1;max-width:60%}
+  h1{font-size:44px;color:var(--blue-2);line-height:1.02;margin-bottom:12px}
+  h1 .accent{color:var(--yellow)}
+  p.lead{color:var(--muted);font-size:16px;margin-bottom:18px;max-width:680px}
+  .actions{display:flex;gap:12px;margin-top:8px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700}
+  .btn.primary{background:linear-gradient(90deg,var(--blue-2),var(--blue));color:white;box-shadow:0 10px 30px rgba(14,80,150,0.12)}
+  .btn.ghost{background:transparent;border:1px solid rgba(14,20,30,0.06);color:var(--blue-2)}
+  .right{flex:1;display:flex;justify-content:center;align-items:center}
+  .card-hero{width:520px;max-width:88%;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(3,16,40,0.06);display:flex;gap:16px;align-items:center;overflow:hidden}
+  .card-hero .photo{width:46%;border-radius:12px;overflow:hidden;flex:0 0 46%}
+  .card-hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .card-hero .meta{flex:1}
+  .card-hero h3{font-size:20px;margin-bottom:6px;color:var(--blue)}
+  .card-hero p{color:var(--muted);font-size:14px}
+  /* panel layout */
+  section.panel{padding:72px 8vw}
+  .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start}
+  @media (max-width:980px){.wrap{grid-template-columns:1fr}.card-hero{flex-direction:column}.card-hero .photo{width:100%;height:220px}}
+  .section-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .section-title h2{font-size:26px;color:var(--blue)}
+  .section-title .line{flex:1;height:4px;background:linear-gradient(90deg,var(--blue),var(--blue-2));border-radius:6px}
+  .lead{color:var(--muted);line-height:1.6}
+  /* cards grid */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 12px 30px rgba(2,6,23,0.04)}
+  .card h4{color:var(--blue);margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  /* extras list / teachers */
+  .list{display:flex;flex-direction:column;gap:10px}
+  .teacher{display:flex;gap:12px;align-items:center}
+  .teacher .ava{width:56px;height:56px;border-radius:10px;background:#eef6ff;display:grid;place-items:center;font-weight:700;color:var(--blue)}
+  .teacher .meta{font-size:14px}
+  /* achievements */
+  .ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ach{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fcfeff);box-shadow:0 10px 30px rgba(2,6,23,0.04)}
+  .ach h5{color:var(--blue);margin-bottom:6px;font-size:15px}
+  .ach p{color:var(--muted);font-size:13px}
+  /* contact */
+  .contact{max-width:720px;margin:18px auto;text-align:center}
+  .contact .card{display:inline-block;text-align:left}
+  footer{padding:36px;text-align:center;color:white;background:linear-gradient(90deg,var(--blue),var(--blue-2))}
+  /* small screens */
+  @media (max-width:760px){
+    .grid-3,.ach-grid{grid-template-columns:1fr}
+  }
+  /* utility */
+  .muted{color:var(--muted)}
+  .mb-10{margin-bottom:10px}
+  /* reveal initial */
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:all .7s ease}
+  [data-reveal].show{opacity:1;transform:none}
+  /* scrollspy highlight */
+  .menu a.active{color:var(--blue-2);border-bottom:3px solid var(--yellow);padding-bottom:5px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Main">
+  <div class="brand">
+    <div class="logo" title="Logo sekolah">
+      <img id="logoImg" src="https://futscore.com/upload/logo/teams_tmlogo_tsx1672317113.jpg" alt="Logo">
+    </div>
+    <div>
+      <div class="school">SMPN 5</div>
+      <div style="font-size:14px;color:var(--muted)">Kota Tangerang</div>
+    </div>
+  </div>
+
+  <div class="menu" id="menu">
+    <a class="menu-link" href="#beranda">Beranda</a>
+    <a class="menu-link" href="#profil">Profil</a>
+    <a class="menu-link" href="#visi">Visi & Misi</a>
+    <a class="menu-link" href="#sejarah">Sejarah</a>
+    <a class="menu-link" href="#eskul">Ekstrakurikuler</a>
+    <a class="menu-link" href="#prestasi">Prestasi</a>
+    <a class="menu-link" href="#guru">Guru</a>
+    <a class="menu-link" href="#kontak">Kontak</a>
+  </div>
+
+  <a class="cta" href="#kontak">Login</a>
+</nav>
+<!-- HERO -->
+<section id="beranda" class="hero">
+  <!-- Blur Shapes -->
+  <div class="blur-shape blue"></div>
+  <div class="blur-shape yellow"></div>
+
+  <div class="hero-content">
+    <div class="text-side">
+      <h1 class="hero-title">Selamat Datang di<br><span>SMPN 5 Kota Tangerang</span></h1>
+      <p class="hero-desc">
+        Sekolah berprestasi dengan lingkungan belajar yang aktif, kreatif, dan inovatif.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#profil" class="btn primary">Lihat Profil Sekolah</a>
+        <a href="#eskul" class="btn secondary">Ekstrakurikuler</a>
+      </div>
+    </div>
+
+    <div class="image-side">
+      <img src="https://lh5.googleusercontent.com/p/AF1QipNHNg4Su_tshqdtdWyFsidCwI2_5L7TusjH_QgP=s1134-k-no" alt="Foto SMPN 5 Tangerang">
+    </div>
+  </div>
+
+  <div class="wave"></div>
+</section>
+
+<style>
+/* ============= HERO SECTION ============= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #e8f3ff, #fefeff);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 7%;
+}
+
+/* Blur Shape */
+.blur-shape {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  filter: blur(120px);
+  opacity: 0.85;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.blur-shape.blue { background: #4da3ff; top: -80px; left: -60px; }
+.blur-shape.yellow { background: #ffdf70; bottom: -50px; right: -40px; }
+
+/* Content Grid */
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  z-index: 4;
+}
+
+/* TEXT SIDE */
+.hero-title {
+  font-size: 46px;
+  font-weight: 800;
+  color: #FF7F00;
+  margin-bottom: 10px;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.hero-title span {
+  color: #1766d1;
+}
+
+.hero-desc {
+  font-size: 17px;
+  color: #444;
+  max-width: 430px;
+  margin-bottom: 22px;
+  animation: fadeUp 1.1s ease forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 12px 25px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.0);
+}
+
+.btn.primary {
+  background: #1766d1;
+  color: white;
+}
+.btn.primary:hover {
+  background: #0f4ea5;
+  transform: translateY(-3px);
+}
+
+.btn.secondary {
+  border: 2px solid #1766d1;
+  color: #1766d1;
+  background: transparent;
+}
+.btn.secondary:hover {
+  background: #1766d1;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* IMAGE SIDE */
+.image-side img {
+  width: 95%;
+  border-radius: 26px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  animation: fadeIn 1.3s ease forwards;
+}
+
+/* WAVE DIVIDER */
+.wave {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 90px;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23ffffff" fill-opacity="1" d="M0,256L120,245.3C240,235,480,213,720,181.3C960,149,1200,107,1320,85.3L1440,64L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path></svg>');
+  background-size: cover;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(25px); }
+}
+</style>
+
+
+<!-- PROFIL -->
+<section id="profil" class="panel" data-reveal>
+  <div class="wrap">
+    <div>
+      <div class="section-title"><h2>Profil</h2><div class="line"></div></div>
+      <p class="lead">SMP Negeri 5 Kota Tangerang adalah salah satu Sekolah Menengah Pertama negeri yang terletak di Jalan Daan Mogot Nomor 82, RT 02, RW 14, Kelurahan Tanah Tinggi, Kecamatan Tangerang, Kota Tangerang, Provinsi Banten. Sekolah ini memiliki visi untuk mewujudkan insan yang berakhlak mulia, berprestasi, dan peduli terhadap lingkungan. SMPN 5 Tangerang terletak di salah satu ruas perempatan terbesar di Kota Tangerang, tetapi tetap mengedepankan kebersihan, penghijauan, dan kesehatan lingkungan sekolah.</p>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card"><h4>Identitas</h4><p class="muted">
+
+Alamat :Jalan Daan Mogot Nomor 82, RT 02, RW 14, Kelurahan Tanah Tinggi, Kecamatan Tangerang, Kota Tangerang, Provinsi Banten, 
+NPSN: 20606754 
+Telepon: 0215523230</p></div>
+        <div class="card"><h4>Fasilitas</h4><p class="muted">34 ruang kelas. 
+2 laboratorium. 
+1 perpustakaan. 
+Sanitasi (toilet) siswa: 4 sanitasi. 
+Akses internet:Ada. 
+Sumber listrik: PLN, daya listrik tercatat.</p></div>
+        <div class="card"><h4>Predikat Unggulan</h4><p class="muted">Predikat tersebut meliputi:
+Sekolah Penggerak Angkatan 1
+Sekolah Adiwiyata Mandiri
+Sekolah Ramah Anak
+Sekolah Literat
+Sekolah Sehat.</p></div>
+      </div>
+    </div>
+
+    <aside style="align-self:start">
+      <div class="card">
+        <h4>Quick Facts</h4>
+        <p class="muted">
+⭐ 34 ruang belajar
+🧪 2 laboratorium
+📚 1 perpustakaan
+🏫 Berdiri sejak 1959
+💡 Menggunakan Kurikulum Merdeka</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- VISI MISI -->
+<section id="visi" class="panel" style="background:linear-gradient(180deg,#fff,#f8fdff)" data-reveal>
+  <div class="wrap">
+    <div>
+      <div class="section-title"><h2>Visi & Misi</h2><div class="line"></div></div>
+      <p class="lead"><strong>Visi:</strong> mewujudkan insan yang berakhlak mulia, berprestasi, dan peduli terhadap lingkungan.</p>
+      <div style="margin-top:18px">
+        <div class="feature-list">
+          <div class="feature"><div class="dot" style="width:46px;height:46px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:white;font-weight:700">1</div><div><strong>Misi 1</strong><p class="muted">Menumbuhkan karakter akhlak mulia di semua siswa.</p></div></div>
+          <div class="feature"><div class="dot" style="width:46px;height:46px;border-radius:12px;background:var(--yellow);display:grid;place-items:center;color:white;font-weight:700">2</div><div><strong>Misi 2</strong><p class="muted">Mendorong prestasi akademik dan non-akademik melalui program pembelajaran berkualitas.</p></div></div>
+          <div class="feature"><div class="dot" style="width:46px;height:46px;border-radius:12px;background:var(--blue-2);display:grid;place-items:center;color:white;font-weight:700">3</div><div><strong>Misi 3</strong><p class="muted">Mengembangkan kepedulian siswa terhadap lingkungan sekolah dan lingkungan sosial.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h4>Target Tahunan</h4>
+        <p class="muted">Meningkatkan nilai rata-rata AKM siswa.
+Memperkuat kegiatan literasi dan numerasi.
+Menambah koleksi buku perpustakaan minimal 10% per tahun.
+Mengembangkan lingkungan sekolah yang lebih hijau & bersih.
+Mengadakan minimal 5 kegiatan lomba internal sekolah.
+Mengikutsertakan siswa dalam lomba tingkat kota/provinsi.
+Upgrade fasilitas digital untuk menunjang Kurikulum Merdeka.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- SEJARAH -->
+<section id="sejarah" class="panel" data-reveal>
+  <div class="wrap">
+    <div>
+      <div class="section-title"><h2>Sejarah</h2><div class="line"></div></div>
+      <p class="lead">Ringkasnya: SMPN 5 Kota Tangerang berdiri pada tahun 1959 dengan nama SMEP (Sekolah Menengah Ekonomi Pertama) Negeri Tangerang. Pada saat itu, wilayah Tangerang masih menjadi bagian dari provinsi Jawa Barat sebelum pemekaran yang kemudian menjadikan Tangerang bagian dari Provinsi Banten. Pada tahun 1979, nama sekolah berubah menjadi SMP Negeri 4 Tangerang. Setelah Kota Tangerang ditetapkan sebagai daerah otonomi terpisah dari Kabupaten Tangerang, sekolah ini kembali berganti nama menjadi SMP Negeri 5 Kota Tangerang.</p>
+      <div class="card" style="margin-top:18px"><p class="muted">SMPN 5 Tangerang memiliki letak yang sangat strategis di pusat Kota Tangerang, sehingga mudah dijangkau oleh siapa pun. Dengan luas tanah 7.500 m², lingkungan sekolah menjadi teduh, rindang, dan asri berkat penghijauan yang merata.</p></div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h4>Timeline Singkat</h4>
+        <p class="muted">1982 – Sekolah resmi berdiri di Kota Tangerang.
+1959 – Penambahan gedung baru & ruang kelas.
+2005 – Pembentukan sejumlah ekstrakurikuler baru.
+2016 – Sekolah mendapat Akreditasi A.
+2020 – Penguatan pembelajaran digital selama pandemi.
+2024 – Perbaikan fasilitas ruang kelas & sanitasi.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- EKSTRAKURIKULER -->
+<section id="eskul" class="panel" style="background:linear-gradient(180deg,#fff,#fffbe6)" data-reveal>
+  <div class="wrap">
+    <div>
+      <div class="section-title"><h2>Daftar Ekstrakurikuler</h2><div class="line"></div></div>
+      <p class="lead">Beragam Ekstrakurikuler di SMPN 5 Tangerang yang bisa dipilih sesuai minat masing-masing  — olahraga, seni, kerohanian, dan lain-lain.</p>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card">
+          <h4>SENI</h4><p class="muted">Paskibra, Pramuka, PMR, Marching Band, dan pengembangan kreativitas seni.</p>
+        </div>
+        <div class="card">
+          <h4>OLAHRAGA</h4><p class="muted">Bola Basket, Pencak Silat, Hoki, dan Futsal</p>
+        </div>
+        <div class="card">
+          <h4>KEROHANIAN</h4><p class="muted">Kegiatan ekstrakurikuler dalam bidang kerohanian dan Islam mencakup Baca Al-Qur'an dan Hadroh</p>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h4>Cara Bergabung</h4>
+        <p class="muted">Hubungi pembina eskul di sekolah atau daftar saat PPDB/OSIS.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- PRESTASI -->
+<section id="prestasi" class="panel" data-reveal>
+  <div class="wrap">
+    <div>
+      <div class="section-title"><h2>Prestasi</h2><div class="line"></div></div>
+      <p class="lead">Beberapa prestasi yang pernah diraih siswa & sekolah.</p>
+
+      <div class="ach-grid" style="margin-top:16px">
+        <div class="ach"><h5>Lomba DRUM BAN — Juara 1</h5><p class="muted">Tingkat Nasional, Tahun 2018.</p></div>
+        <div class="ach"><h5>Grand Prix Marching Band Ke XXXIV — Juara 3</h5><p class="muted">Tingkat Nasional, Tahun 2018.</p></div>
+        <div class="ach"><h5>Drumline Battle Of Tangerang 2 — Juara 1</h5><p class="muted">Tingkat Kab/Kota, Tahun 2018.</p></div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h4>Tambah Prestasi</h4>
+        <p class="muted">Juara Harapan Lomba Kebersihan Sekolah tingkat Kota.
+Finalis Lomba Pramuka Penggalang tingkat Kota.
+Partisipan O2SN cabang atletik dan bulu tangkis.
+Finalis Lomba Poster Pendidikan tingkat Kecamatan.
+Juara III Lomba Cerdas Cermat tingkat Kecamatan.
+Penghargaan “Sekolah Adiwiyata Tingkat Kota</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- GURU -->
+<section id="guru" class="panel" style="background:linear-gradient(180deg,#fff,#f0fbff)" data-reveal>
+  <div class="wrap">
+    <div>
+      <div class="section-title"><h2>Nama-nama Guru</h2><div class="line"></div></div>
+      <p class="lead">Daftar tenaga pendidik inti (isi dengan nama & mata pelajaran).</p>
+
+      <div class="list" style="margin-top:14px">
+        <div class="teacher card"><div class="ava">AG</div><div class="meta"><strong>Madhani</strong><div class="muted">PKS Kesiswaan</div></div></div>
+        <div class="teacher card"><div class="ava">SD</div><div class="meta"><strong>Mulyanah, S.Pd</strong><div class="muted">Guru BK</div></div></div>
+        <div class="teacher card"><div class="ava">RB</div><div class="meta"><strong>Ika Kusumawati, S.kom</strong><div class="muted">Staf TU</div></div></div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h4>Kepala Sekolah</h4>
+        <p class="muted">Hj. Sudijawati, M.Pd</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="panel" data-reveal>
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+    <div class="section-title"><h2>Kontak</h2><div class="line"></div></div>
+    <p class="lead">Hubungi sekolah untuk informasi lebih lanjut atau Keperluan tertentu.</p>
+
+    <div class="contact card" style="margin-top:18px;padding:20px">
+      <p><strong>Alamat:</strong>  Jalan Daan Mogot Nomor 82, RT 02, RW 14, Kelurahan Tanah Tinggi, Kecamatan Tangerang, Kota Tangerang, Provinsi Banten</p>
+      <p><strong>Email:</strong> smp5kotatangerang@gmail.com</p>
+      <p><strong>Telp:</strong> (021)5523230</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="color:rgba(255,255,255,0.95)">© 2025 SMPN 5 Kota Tangerang</div>
+    <div style="color:rgba(255,255,255,0.95);font-weight:600">Dibuat oleh: Radisa</div>
+  </div>
+</footer>
+
+<script>
+  // smooth scroll with navbar offset
+  document.querySelectorAll('a.menu-link, a.btn, a.cta').forEach(el=>{
+    el.addEventListener('click', e=>{
+      const href = el.getAttribute('href');
+      if(!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if(!target) return;
+      const yOffset = - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72);
+      const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+  });
+
+  // scroll reveal
+  const reveal = ()=>{
+    document.querySelectorAll('[data-reveal]').forEach(el=>{
+      const rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight * 0.82){ el.classList.add('show'); }
+    });
+  };
+  window.addEventListener('scroll',reveal); window.addEventListener('load',()=>{reveal(); setTimeout(reveal,400)});
+
+  // scrollspy highlight active menu
+  const sections = Array.from(document.querySelectorAll('section, header'));
+  const links = Array.from(document.querySelectorAll('.menu a'));
+  const spy = ()=>{
+    let idx = sections.findIndex(sec=>{
+      const r = sec.getBoundingClientRect();
+      return r.top - 90 <= 0 && r.bottom > 120;
+    });
+    if(idx === -1) { links.forEach(a=>a.classList.remove('active')); return; }
+    const id = sections[idx].id;
+    links.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  };
+  window.addEventListener('scroll', spy); window.addEventListener('load', spy);
+
+  // parallax slight on hero image
+  const photo = document.getElementById('schoolPhoto');
+  window.addEventListener('scroll', ()=> {
+    const sc = window.scrollY;
+    if(photo) photo.style.transform = 'translateY(' + Math.min(sc*0.03,24) + 'px) scale(1.02)';
+  });
+
+  // image load debug
+  window.addEventListener('load', ()=>{
+    document.querySelectorAll('img').forEach(img=>{
+      img.addEventListener('error',()=>console.warn('Image not found:', img.src));
+    });
+  });
+</script>
+</body>
+</html>
